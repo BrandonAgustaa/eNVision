@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eNVision | Collection</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="navbar">
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <a href="../index.html" class="logo">eNVision</a>
+
+        <nav id="navLinks" class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="products.html">Collection</a>
+            <a href="rewards.html">Vouchers</a>
+            <a href="about.html">About</a>
+        </nav>
+
+        <a href="order.html" class="nav-btn">Order Cart</a>
+    </header>
+
+    <section class="collection-hero">
+        <span>Our Collection</span>
+        <h1>Eyewear Collection</h1>
+        <p>
+            Discover premium frames crafted with precision, style, and comfort.
+        </p>
+    </section>
+
+    <section class="filter-bar">
+        <button class="filter-btn active" data-filter="all">
+            All Styles
+        </button>
+        <button class="filter-btn" data-filter="aviator">
+            Aviator
+        </button>
+        <button class="filter-btn" data-filter="wayfarer">
+            Wayfarer
+        </button>
+        <button class="filter-btn" data-filter="round">
+            Round
+        </button>
+        <button class="filter-btn" data-filter="transparent">
+            Transparent
+        </button>
+        <button class="filter-btn" data-filter="cat-eye">
+            Cat Eye
+        </button>
+        <button class="filter-btn" data-filter="metal">
+            Metal
+        </button>
+        <select id="sortSelect">
+            <option value="latest">Latest</option>
+            <option value="low-high">Price Low to High</option>
+            <option value="high-low">Price High to Low</option>
+        </select>
+    </section>
+
+    <section class="catalog-section">
+        <div class="catalog-grid">
+            <article class="catalog-card"
+            data-style="aviator"
+            data-price="850000"
+            data-name="Classic Square Metal"
+            onclick="openProduct(1)">
+                <img src="../assets/img/frame1.jpg" alt="Classic Square Metal">
+                <div>
+                    <h3>1. Classic Square Metal</h3>
+                    <span>Aviator</span>
+                    <p>Elegant metal frame with a refined pilot-inspired silhouette.</p>
+                    <strong>Rp 850.000</strong>
+                </div>
+            </article>
+
+            <article class="catalog-card"
+            data-style="wayfarer"
+            data-price="650000"
+            data-name="Round Tortoise"
+            onclick="openProduct(2)">
+                <img src="../assets/img/frame2.jpg" alt="Round Tortoise">
+                <div>
+                    <h3>2. Round Tortoise</h3>
+                    <span>Wayfarer</span>
+                    <p>A bold acetate frame with warm tortoise details and a classic shape.</p>
+                    <strong>Rp 650.000</strong>
+                </div>
+            </article>
+
+            <article class="catalog-card"
+            data-style="transparent"
+            data-price="780000"
+            data-name="Gold Aviator"
+            onclick="openProduct(3)">
+                <img src="../assets/img/frame3.jpg" alt="Gold Aviator">
+                <div>
+                    <h3>3. Gold Aviator</h3>
+                    <span>Transparent</span>
+                    <p>Clear acetate frame with a soft transparent finish for daily styling.</p>
+                    <strong>Rp 780.000</strong>
+                </div>
+            </article>
+
+            <article class="catalog-card"
+            data-style="round"
+            data-price="590000"
+            data-name="Dark Wayfarer"
+            onclick="openProduct(4)">
+                <img src="../assets/img/frame4.jpg" alt="Dark Wayfarer">
+                <div>
+                    <h3>4. Dark Wayfarer</h3>
+                    <span>Round</span>
+                    <p>A rounded tortoise frame with a warm vintage-inspired character.</p>
+                    <strong>Rp 590.000</strong>
+                </div>
+            </article>
+
+            <article class="catalog-card"
+            data-style="metal"
+            data-price="680000"
+            data-name="Crystal Clear"
+            onclick="openProduct(5)">
+                <img src="../assets/img/frame5.jpg" alt="Crystal Clear">
+                <div>
+                    <h3>5. Crystal Clear</h3>
+                    <span>Metal</span>
+                    <p>Slim metal frame with a clean rectangular profile and lightweight feel.</p>
+                    <strong>Rp 680.000</strong>
+                </div>
+            </article>
+
+            <article class="catalog-card"
+            data-style="metal"
+            data-price="720000"
+            data-name="Cat Eye Scarlet"
+            onclick="openProduct(6)">
+                <img src="../assets/img/frame6.jpg" alt="Cat Eye Scarlet">
+                <div>
+                    <h3>6. Cat Eye Scarlet</h3>
+                    <span>Metal</span>
+                    <p>Premium metal frame with a soft square shape and polished finish.</p>
+                    <strong>Rp 720.000</strong>
+                </div>
+            </article>
+
+            <article class="catalog-card"
+            data-style="cat-eye"
+            data-price="920000"
+            data-name="Slim Square"
+            onclick="openProduct(7)">
+                <img src="../assets/img/frame7.jpg" alt="Slim Square">
+                <div>
+                    <h3>7. Slim Square</h3>
+                    <span>Cat Eye</span>
+                    <p>A bold red cat-eye frame with a refined statement shape.</p>
+                    <strong>Rp 920.000</strong>
+                </div>
+            </article>
+
+            <article class="catalog-card"
+            data-style="wayfarer"
+            data-price="690000"
+            data-name="Browline Black"
+            onclick="openProduct(8)">
+                <img src="../assets/img/frame8.png" alt="Browline Black">
+                <div>
+                    <h3>8. Browline Black</h3>
+                    <span>Wayfarer</span>
+                    <p>A bold browline frame for a classic intellectual look.</p>
+                    <strong>Rp 690.000</strong>
+                </div>
+            </article>
+
+            <article class="catalog-card"
+            data-style="round"
+            data-price="740000"
+            data-name="Round Metal"
+            onclick="openProduct(9)">
+                <img src="../assets/img/frame9.png" alt="Round Metal">
+                <div>
+                    <h3>9. Round Metal</h3>
+                    <span>Round</span>
+                    <p>Clean round metal frame with subtle modern character.</p>
+                    <strong>Rp 740.000</strong>
+                </div>
+            </article>
+
+            <article class="catalog-card"
+            data-style="transparent"
+            data-price="680000"
+            data-name="Transparent Grey"
+            onclick="openProduct(10)">
+                <img src="../assets/img/frame10.png" alt="Transparent Grey">
+                <div>
+                    <h3>10. Transparent Grey</h3>
+                    <span>Transparent</span>
+                    <p>A soft translucent frame for daily effortless styling.</p>
+                    <strong>Rp 680.000</strong>
+                </div>
+            </article>
+
+            <article class="catalog-card"
+            data-style="metal"
+            data-price="890000"
+            data-name="Hexagon Metal"
+            onclick="openProduct(11)">
+                <img src="../assets/img/frame11.png" alt="Hexagon Metal">
+                <div>
+                    <h3>11. Hexagon Metal</h3>
+                    <span>Metal</span>
+                    <p>Geometric gold frame with a refined premium metal finish.</p>
+                    <strong>Rp 890.000</strong>
+                </div>
+            </article>
+
+            <article class="catalog-card"
+            data-style="wayfarer"
+            data-price="600000"
+            data-name="Tortoise Wayfarer"
+            onclick="openProduct(12)">
+                <img src="../assets/img/frame12.png" alt="Tortoise Wayfarer">
+                <div>
+                    <h3>12. Tortoise Wayfarer</h3>
+                    <span>Wayfarer</span>
+                    <p>A dependable everyday frame with warm tortoise texture.</p>
+                    <strong>Rp 600.000</strong>
+                </div>
+            </article>
+
+            <article class="catalog-card"
+            data-style="transparent"
+            data-price="950000"
+            data-name="Amber Transparent"
+            onclick="openProduct(13)">
+                <img src="../assets/img/frame13.png" alt="Amber Transparent">
+                <div>
+                    <h3>13. Amber Transparent</h3>
+                    <span>Transparent</span>
+                    <p>Transparent amber frame with elegant gold metal accents.</p>
+                    <strong>Rp 950.000</strong>
+                </div>
+            </article>
+
+            <article class="catalog-card"
+            data-style="round"
+            data-price="760000"
+            data-name="Black Rounded"
+            onclick="openProduct(14)">
+                <img src="../assets/img/frame14.png" alt="Black Rounded">
+                <div>
+                    <h3>14. Black Rounded</h3>
+                    <span>Round</span>
+                    <p>Rounded black acetate frame with a clean timeless silhouette.</p>
+                    <strong>Rp 760.000</strong>
+                </div>
+            </article>
+
+            <article class="catalog-card"
+            data-style="metal"
+            data-price="990000"
+            data-name="Gunmetal Square"
+            onclick="openProduct(15)">
+                <img src="../assets/img/frame15.png" alt="Gunmetal Square">
+                <div>
+                    <h3>15. Gunmetal Square</h3>
+                    <span>Metal</span>
+                    <p>Sleek gunmetal frame crafted for sharp contemporary styling.</p>
+                    <strong>Rp 990.000</strong>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-logo">eNVision</div>
+
+                <p>
+                    A premium optical studio offering curated eyewear,
+                    precision lenses, and personal styling service.
+                </p>
+            </div>
+
+            <div>
+                <h4>Products</h4>
+                <a href="products.html">Eyeglass Frames</a>
+            </div>
+
+            <div>
+                <h4>Vouchers and Discount</h4>
+                <a href="rewards.html">Vouchers</a>
+            </div>
+
+            <div>
+                <h4>Information</h4>
+                <a href="about.html">About Us</a>
+                <a href="#">Instagram</a>
+                <a href="#">WhatsApp</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2026 eNVision Optical Studio. All rights reserved.</span>
+            <span>Jakarta, Indonesia</span>
+        </div>
+    </footer>
+
+    <div class="product-overlay" id="productOverlay">
+        <div class="overlay-bg" id="overlayBg"></div>
+
+        <div class="overlay-panel">
+            <button class="overlay-close" id="overlayClose">×</button>
+
+            <div class="overlay-image">
+                <img id="overlayImage" src="" alt="">
+            </div>
+
+            <div class="overlay-info">
+                <span id="overlayCategory"></span>
+                <h2 id="overlayName"></h2>
+                <p id="overlayDescription"></p>
+                <strong id="overlayPrice"></strong>
+
+                <div class="quantity-box">
+                    <button id="overlayMinus">-</button>
+                    <input type="number" id="overlayQuantity" value="1" min="1">
+                    <button id="overlayPlus">+</button>
+                </div>
+
+                <button class="btn-dark" id="overlayAddCart">
+                    Add to Cart
+                </button>
+
+                <p class="cart-message" id="overlayMessage"></p>
+            </div>
+        </div>
+    </div>
+    <script src="../js/products.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>

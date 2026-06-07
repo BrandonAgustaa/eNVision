@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eNVision | Order</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="navbar">
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <a href="../index.html" class="logo">eNVision</a>
+
+        <nav id="navLinks" class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="products.html">Collection</a>
+            <a href="rewards.html">Vouchers</a>
+            <a href="about.html">About</a>
+        </nav>
+
+        <a href="order.html" class="nav-btn">Order Cart</a>
+    </header>
+
+    <main>
+        <section class="order-hero" id="orderHero">
+            <span>Your Cart</span>
+            <h1>Review Your Eyewear Order</h1>
+            <p>
+                Select the frames you want to purchase, adjust the quantity,
+                then continue to complete your order details.
+            </p>
+        </section>
+
+        <section class="cart-page view-section" id="cartPage">
+
+            <div class="cart-table-head">
+                <div>
+                    <span>Product</span>
+                </div>
+                <span>Unit Price</span>
+                <span>Quantity</span>
+                <span>Total Price</span>
+                <span>Action</span>
+            </div>
+
+            <div id="cartList" class="cart-list"></div>
+
+            <div class="voucher-box">
+                <div class="voucher-header">
+                    <h3>Available Rewards</h3>
+                </div>
+
+                <div id="voucherList" class="voucher-list"></div>
+            </div>
+
+            <div class="cart-empty" id="cartEmpty">
+                <h3>Your cart is empty</h3>
+                <p>Please add a frame from the collection page first.</p>
+                <a href="products.html" class="btn-dark">View Collection</a>
+            </div>
+
+            <div class="cart-summary" id="cartSummary">
+                <div>
+                    <input type="checkbox" id="selectAllBottom">
+                    <span>Select All</span>
+                    <button id="deleteSelected">Delete Selected</button>
+                </div>
+
+                <div>
+                    <p>Total Selected: <span id="selectedCount">0</span> item(s)</p>
+                    <strong id="cartTotal">Rp 0</strong>
+                    <button id="buySelected" class="btn-dark">Buy Selected</button>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="order-section hidden view-section" id="checkoutSection">
+
+            <button type="button" id="backToCart" class="btn-light">
+                Back to Cart
+            </button>
+
+            <form id="orderForm" class="order-form">
+
+                <div class="form-group">
+                    <label for="customerName">Full Name</label>
+                    <input type="text" id="customerName" placeholder="Enter your full name">
+                    <small id="nameError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerEmail">Email Address</label>
+                    <input type="text" id="customerEmail" placeholder="example@email.com">
+                    <small id="emailError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerPhone">Phone Number</label>
+                    <input type="text" id="customerPhone" placeholder="08xxxxxxxxxx">
+                    <small id="phoneError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="serviceOption">Service Option</label>
+                    <select id="serviceOption">
+                        <option value="">Choose a service</option>
+                        <option value="Frame Only">Frame Only</option>
+                        <option value="Frame with Prescription Lens">Frame with Prescription Lens</option>
+                        <option value="Blue Light Lens Package">Blue Light Lens Package</option>
+                        <option value="Eye Check and Consultation">Eye Check and Consultation</option>
+                    </select>
+                    <small id="serviceError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label>Payment Method</label>
+
+                    <div class="option-row">
+                        <label>
+                            <input type="radio" name="payment" value="Transfer">
+                            Bank Transfer
+                        </label>
+
+                        <label>
+                            <input type="radio" name="payment" value="Cash">
+                            Cash
+                        </label>
+                    </div>
+
+                    <small id="paymentError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label>Additional Add-ons</label>
+
+                    <div class="option-row">
+                        <label>
+                            <input
+                                type="checkbox"
+                                id="antiReflective"
+                                class="addon-check"
+                                name="addons"
+                                value="Anti-Reflective Coating">
+                            Anti-Reflective Coating
+                        </label>
+
+                        <label>
+                            <input
+                                type="checkbox"
+                                id="blueLight"
+                                class="addon-check"
+                                name="addons"
+                                value="Blue Light Filter">
+                            Blue Light Filter
+                        </label>
+
+                        <label>
+                            <input
+                                type="checkbox"
+                                id="premiumCase"
+                                class="addon-check"
+                                name="addons"
+                                value="Premium Case">
+                            Premium Case
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerNotes">Order Notes</label>
+
+                    <textarea
+                        id="customerNotes"
+                        placeholder="Tell us your prescription details, fitting preference, or delivery notes.">
+                    </textarea>
+
+                    <small id="notesError"></small>
+                </div>
+
+                <div class="checkout-voucher-box">
+                    <div>
+                        <span>Selected Voucher</span>
+                        <h3 id="selectedVoucherName">No voucher selected</h3>
+                    </div>
+
+                    <div class="checkout-voucher-actions">
+                        <button type="button" class="btn-light" id="changeVoucherBtn">Add Voucher</button>
+                        <button type="button" class="btn-light hidden" id="removeVoucherBtn">Remove</button>
+                    </div>
+                </div>
+
+                <div class="checkout-total-box">
+
+                    <div class="checkout-line">
+                        <span>Frame Total</span>
+                        <strong id="checkoutFrameTotal">Rp 0</strong>
+                    </div>
+                    <div class="checkout-line">
+                        <span>Add-ons</span>
+                        <strong id="checkoutAddonTotal">Rp 0</strong>
+                    </div>
+                    <div class="checkout-line voucher-line">
+                        <span>Voucher Discount</span>
+                        <strong id="checkoutVoucherDiscount">- Rp 0</strong>
+                    </div>
+                    <div class="checkout-grand-total">
+                        <span>Total Payment</span>
+                        <strong id="checkoutGrandTotal">Rp 0</strong>
+                    </div>
+                </div>
+                <button type="submit" class="btn-dark order-submit">
+                    Submit Order
+                </button>
+                <p id="orderSuccess" class="order-success"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-logo">eNVision</div>
+
+                <p>
+                    A premium optical studio offering curated eyewear,
+                    precision lenses, and personal styling service.
+                </p>
+            </div>
+
+            <div>
+                <h4>Products</h4>
+                <a href="products.html">Eyeglass Frames</a>
+            </div>
+
+            <div>
+                <h4>Vouchers and Discount</h4>
+                <a href="rewards.html">Vouchers</a>
+            </div>
+
+            <div>
+                <h4>Information</h4>
+                <a href="about.html">About Us</a>
+                <a href="#">Instagram</a>
+                <a href="#">WhatsApp</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2026 eNVision Optical Studio. All rights reserved.</span>
+            <span>Jakarta, Indonesia</span>
+        </div>
+    </footer>
+    <script src="../js/order.js"></script>
+    <script src="../js/main.js"></script>
+</body>
+</html>
